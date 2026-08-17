@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const AUTH_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwy7pUSzc1jaFzhn2JcehPwuAlgeAx_HoPkRLSBYCT4VSJOuPnbe6TRoSBnH1jKxxvb/exec';
+  const AUTH_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx5L8lpBTt1gIPTjqBmwV3mU84L7mrZn1IociGHpPB1OW4EiDqtN6-zCydFURchyBDh/exec';
   const SESSION_KEY = 'cashshield_auth_session_v1';
   const protectedPages = new Set(['assessment.html', 'report.html', 'stress-test.html', 'collection.html', 'supplier.html', 'operational-dependency.html', 'customer-contract.html', 'decision-register.html', 'deep-analysis.html']);
 

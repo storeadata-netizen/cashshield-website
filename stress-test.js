@@ -3,7 +3,7 @@
   const engine = window.CashShieldStressEngine;
   const STORAGE_KEY = 'cashshield-stress-test-draft-v1';
   const COMPANY_ID_STORAGE_KEY = 'cashshield-stress-company-identity-v1';
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwXVy_ChT65ctuLij6Wcn0MYE4go-n_alnfpmE2RFkfobt2ZUctqRSNt0FgCZ6af4Eb/exec';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5L8lpBTt1gIPTjqBmwV3mU84L7mrZn1IociGHpPB1OW4EiDqtN6-zCydFURchyBDh/exec';
   const weeklyRows = document.querySelector('#weekly-rows');
   const form = document.querySelector('#stress-form');
   const error = document.querySelector('#form-error');

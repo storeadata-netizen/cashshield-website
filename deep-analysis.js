@@ -1,4 +1,4 @@
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwy7pUSzc1jaFzhn2JcehPwuAlgeAx_HoPkRLSBYCT4VSJOuPnbe6TRoSBnH1jKxxvb/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5L8lpBTt1gIPTjqBmwV3mU84L7mrZn1IociGHpPB1OW4EiDqtN6-zCydFURchyBDh/exec';
 
 const form = document.querySelector('#deep-analysis-form');
 const status = document.querySelector('#request-status');
