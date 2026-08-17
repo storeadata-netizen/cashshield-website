@@ -1,0 +1,4 @@
+/* يبقي صفحة البداية أو التقرير مخفيًا وفق حالة جافاسكربت، مهما كان تنسيق البطاقة. */
+.report-page [hidden]{display:none!important}
+.snapshot-grid strong em{display:block;margin-top:4px;color:#a66e13;font:600 .68rem "IBM Plex Sans Arabic",sans-serif}
+.estimated-risk{display:block;margin-top:4px;color:#9b6a19;font-size:.75rem;font-style:normal}

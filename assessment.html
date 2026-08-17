@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CashShield: تشخيص مالي أولي لمخاطر السيولة واستمرارية التشغيل." />
+  <title>التشخيص المالي | CashShield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" /><link rel="stylesheet" href="pages.css" /><link rel="stylesheet" href="assessment.css" /><link rel="stylesheet" href="assessment-overrides.css" />
+</head>
+<body class="subpage assessment-page assessment-v2">
+  <header class="site-header container"><a class="brand" href="index.html"><span class="brand-mark"><i></i></span><span><strong>CASHS<span>HIELD</span></strong><small>Financial crisis diagnostic</small></span></a><a class="back-link" href="index.html">العودة للرئيسية ←</a></header>
+  <main class="container page-main">
+    <section class="assessment-intro" id="assessment-start">
+      <p class="eyebrow"><span></span> CashShield Diagnostic (التشخيص الأولي)</p>
+      <h1>افهم أين قد يبدأ الضغط المالي <em>قبل أن يتحول إلى أزمة.</em></h1>
+      <p>أدخل أحدث الأرقام المتاحة لديك. النتيجة فورية داخل الموقع وتفصل بين استعداد الإدارة وحالة المخاطر الفعلية. عند غياب معلومة، اختر «لا أعرف» بدل التخمين.</p>
+      <div class="assessment-meta"><span>17 سؤالًا</span><span>5–7 دقائق</span><span>لا يتطلب قوائم مالية جديدة</span></div>
+      <p class="diagnostic-disclaimer">هذا Diagnostic Assessment (تقييم تشخيصي) وليس تدقيقًا ماليًا أو توصية تمويلية.</p>
+    </section>
+
+    <section class="wizard-shell" aria-label="فحص CashShield">
+      <div class="wizard-progress"><div class="progress-track"><i id="progress-fill"></i></div><div id="progress-label">الخطوة 1 من 6</div></div>
+      <form id="cashshield-form" novalidate>
+        <div id="question-stage"></div>
+        <div class="wizard-actions"><button type="button" class="wizard-back" id="back-button">السابق</button><button type="button" class="button button-primary" id="next-button">التالي <span>←</span></button></div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+  <footer class="site-footer container"><a class="brand" href="index.html"><span class="brand-mark"><i></i></span><strong>CASHS<span>HIELD</span></strong></a><p>تشخيص أولي للضغط المالي ومخاطر الأزمات.</p><small><a href="privacy.html">الخصوصية</a> · © <span id="year"></span> CashShield</small></footer>
+  <script src="script.js"></script><script src="assessment.js"></script>
+</body></html>

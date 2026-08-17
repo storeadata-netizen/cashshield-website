@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="سجل قرارات CashShield وتتبّع أثرها النقدي الفعلي." />
+  <title>CashShield | سجل القرارات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="collection.css" /><link rel="stylesheet" href="decision-register.css" />
+</head>
+<body>
+  <header class="topbar wrap"><a class="brand" href="index.html"><span class="brand-mark"></span><span><strong>CASHS<span>HIELD</span></strong><small>Decision studio</small></span></a><a class="back-link" href="stress-test.html">اختبار الضغط النقدي <span>←</span></a></header>
+  <main class="wrap">
+    <section class="hero"><div><p class="eyebrow">DECISION REGISTER &amp; OUTCOME TRACKING</p><h1>لا تكتفِ بالقرار.<br /><em>قِس أثره الفعلي.</em></h1><p>سجّل الخطر والتوصية والقرار المتخذ، ثم حدّث النتيجة النقدية لاحقًا. هكذا يتحول CashShield من قراءة لحظية إلى ذاكرة قرار قابلة للقياس.</p></div><aside><span>قرار واحد لكل سجل</span><b>متوقع → فعلي → فرق قابل للتعلم</b><p>السجل لا يقرر بدل الإدارة؛ بل يحفظ المسار والأثر ليسهل مراجعته بعد التنفيذ.</p></aside></section>
+    <section class="method"><div><b>01</b> سجّل القرار</div><div><b>02</b> حدّد الأثر المتوقع</div><div><b>03</b> حدّث النتيجة الفعلية</div></section>
+    <section class="panel register-panel">
+      <div class="heading"><div><p>سجل القرار</p><h2>ما الذي تقرر ولماذا؟</h2></div><span>يحفظ كل قرار بمعرف مستقل</span></div>
+      <form id="decision-form" novalidate>
+        <div class="setup-grid">
+          <label>اسم الشركة <i>اختياري</i><input id="company-name" autocomplete="organization" placeholder="اسم الشركة" /></label><label>البريد الإلكتروني <i>اختياري</i><input id="email" type="email" autocomplete="email" placeholder="name@company.com" /></label>
+          <label>مصدر القرار <b>*</b><select id="source-engine" required><option value="">اختر المصدر</option><option value="اختبار الضغط النقدي">اختبار الضغط النقدي</option><option value="محرك قرار التحصيل">محرك قرار التحصيل</option><option value="محرك قرار المورد">محرك قرار المورد</option><option value="قرار إداري مباشر">قرار إداري مباشر</option></select></label><label>معرف القراءة <i>اختياري</i><input id="source-run-id" placeholder="مثال: CST-..." /></label>
+          <label class="wide">الخطر المكتشف <b>*</b><input id="risk-detected" required placeholder="مثال: ضغط سيولة قبل الأسبوع السادس" /></label><label class="wide">توصية CashShield <b>*</b><input id="recommendation" required placeholder="مثال: تسريع تحصيل فواتير محددة قبل أسبوع الضغط" /></label>
+          <label class="wide">القرار المتخذ <b>*</b><textarea id="decision-taken" required placeholder="ما الذي وافقت الإدارة على تنفيذه؟"></textarea></label>
+          <label>الأثر النقدي المتوقع <b>ريال</b><input id="expected-impact" type="number" min="0" step="1" placeholder="مثال: 500000" /></label><label>تاريخ الأثر المتوقع <i>اختياري</i><input id="expected-date" type="date" /></label>
+          <label>مالك القرار <i>اختياري</i><input id="owner" placeholder="مثال: المدير المالي" /></label><label>حالة التنفيذ <b>*</b><select id="status" required><option value="قيد التنفيذ">قيد التنفيذ</option><option value="منفذ">منفذ</option><option value="مؤجل">مؤجل</option><option value="ملغي">ملغي</option></select></label>
+          <label class="wide">ملاحظات <i>اختياري</i><textarea id="decision-notes" placeholder="قيود التنفيذ، افتراضات أو ملاحظات للإدارة"></textarea></label>
+        </div>
+        <p id="decision-error" class="error" role="alert"></p><div class="submit"><p>سيُحفظ القرار في سجل مستقل للشركة، ويمكن الرجوع إليه عند تحديث النتيجة.</p><button class="primary" type="submit">حفظ القرار <span>←</span></button></div>
+      </form>
+    </section>
+    <section id="outcome-panel" class="panel outcome-panel" hidden>
+      <div class="heading"><div><p>تحديث النتيجة</p><h2>ماذا حدث بعد التنفيذ؟</h2><small>أدخل الناتج الفعلي عند تحققه؛ لا تكتب تقديرًا جديدًا مكان النتيجة.</small></div><span id="active-decision"></span></div>
+      <form id="outcome-form" novalidate><div class="setup-grid"><label>حالة النتيجة <b>*</b><select id="outcome-status" required><option value="">اختر الحالة</option><option value="تحقق بالكامل">تحقق بالكامل</option><option value="تحقق جزئيًا">تحقق جزئيًا</option><option value="لم يتحقق">لم يتحقق</option><option value="قيد القياس">قيد القياس</option></select></label><label>الأثر النقدي الفعلي <b>ريال</b><input id="actual-impact" type="number" min="0" step="1" placeholder="مثال: 610000" /></label><label>تاريخ تحقق الأثر <i>اختياري</i><input id="actual-date" type="date" /></label><label>الفرق عن المتوقع <b>يُحسب تلقائيًا</b><output id="variance">غير محسوب</output></label><label class="wide">ملاحظات النتيجة <i>اختياري</i><textarea id="outcome-notes" placeholder="ما الذي نجح، وما الذي أعاق التنفيذ؟"></textarea></label></div><p id="outcome-error" class="error" role="alert"></p><div class="submit"><p>يُحفظ هذا كتحديث نتيجة، ولا يغيّر سجل القرار الأصلي.</p><button class="primary" type="submit">حفظ النتيجة الفعلية <span>←</span></button></div></form>
+    </section>
+  </main>
+  <footer class="wrap">CashShield · سجل القرارات أداة متابعة إدارية، وليس توصية تمويلية أو قانونية.</footer>
+  <script src="decision-register-engine.js"></script>
+  <script src="decision-register.js"></script>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CashShield | طلب تحليل متعمق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="deep-analysis.css" />
+  <link rel="stylesheet" href="deep-analysis-overrides.css" />
+</head>
+<body>
+  <main class="request-shell">
+    <a class="brand" href="index.html" aria-label="العودة إلى الصفحة الرئيسية"><span class="brand-mark"></span><strong>CASHS<span>HIELD</span></strong></a>
+    <a class="home-link" href="index.html">العودة إلى الصفحة الرئيسية <span>←</span></a>
+    <section class="request-card" aria-labelledby="request-title">
+      <p class="kicker">FINANCIAL STRESS TEST · 13 WEEKS</p>
+      <h1 id="request-title">اطلب التحليل المالي الذي تحتاجه</h1>
+      <p class="intro">اشرح المطلوب، وسنستخدم بريدك الإلكتروني للتواصل بشأن طلبك فقط. هذه الصفحة لا تقدم توقع إفلاس أو قرارًا ائتمانيًا.</p>
+      <a class="trial-link" href="stress-test.html">جرّب نموذج اختبار الضغط النقدي التفاعلي <span>←</span></a>
+      <a class="trial-link" href="collection.html">رتّب فواتيرك عبر محرك قرار التحصيل <span>←</span></a>
+      <form id="deep-analysis-form" novalidate>
+        <div class="field-grid">
+          <label><span>البريد الإلكتروني <b>*</b></span><input id="email" type="email" autocomplete="email" required placeholder="name@company.com" /></label>
+          <label><span>اسم الشركة <i>اختياري</i></span><input id="company_name" type="text" autocomplete="organization" placeholder="اسم الشركة" /></label>
+        </div>
+        <label><span>رقم الجوال <i>اختياري</i></span><input id="phone" type="tel" autocomplete="tel" placeholder="05xxxxxxxx" /></label>
+        <label><span>ما الذي تريد تحليله؟ <b>*</b></span><textarea id="request_details" required rows="7" placeholder="مثال: أحتاج اختبار أثر تأخر أكبر عميل 60 يومًا، مع مراجعة الدفعة المستحقة خلال الشهر القادم وخيارات تخفيف الضغط النقدي."></textarea></label>
+        <p class="privacy-note">بإرسال الطلب، توافق على حفظ بيانات التواصل ووصف التحليل في سجل طلبات CashShield (كاش شيلد).</p>
+        <button class="submit-button" type="submit">إرسال طلب التحليل <span>←</span></button>
+        <p id="request-status" class="request-status" role="status"></p>
+      </form>
+      <section id="request-success" class="success-panel" hidden>
+        <span>✓</span><div><h2>تم استلام طلبك</h2><p>سنراجع تفاصيلك ونتواصل معك عبر البريد الإلكتروني الذي أدخلته.</p></div>
+      </section>
+    </section>
+    <p class="footer-note">CashShield · تشخيص أولي للسيولة والمخاطر المالية</p>
+  </main>
+  <script src="deep-analysis.js"></script>
+</body>
+</html>

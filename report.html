@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="تقرير CashShield التشخيصي للسيولة والمخاطر المالية." />
+  <title>التقرير المالي | CashShield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" /><link rel="stylesheet" href="report.css" /><link rel="stylesheet" href="report-overrides.css" />
+</head>
+<body class="report-page">
+  <header class="report-nav container"><a class="brand" href="index.html"><span class="brand-mark"><i></i></span><span><strong>CASHS<span>HIELD</span></strong><small>Financial crisis diagnostic</small></span></a><a class="back-link" href="assessment.html">إجراء تقييم جديد ←</a></header>
+  <main class="container report-shell">
+    <section id="report-empty" class="report-empty" hidden>
+      <span>CS</span><p>مسار التقرير المالي</p><h1>أكمل التشخيص المالي أولًا</h1><strong>سيظهر تقرير شركتك هنا تلقائيًا فور الانتهاء من جميع الأسئلة.</strong><a class="button button-primary" href="assessment.html">بدء التشخيص المالي <b>←</b></a>
+    </section>
+
+    <section id="report-content" hidden aria-live="polite">
+      <section class="report-cover">
+        <div><p class="cover-kicker">CONFIDENTIAL · EXECUTIVE FINANCIAL DIAGNOSTIC</p><h1>التشخيص المالي<br /><em>وقرار الأزمة</em></h1><p id="report-company">تقرير تشخيص أولي</p></div>
+        <div class="report-mark"><b>CS</b><span>CashShield<br />Financial Diagnostic</span></div>
+      </section>
+
+      <section class="score-deck">
+        <article class="score-card score-primary"><p>Preparedness Score <small>(درجة الاستعداد)</small></p><strong id="result-score">--</strong><span>من 100</span></article>
+        <article class="score-card"><p>Risk Status <small>(حالة المخاطر)</small></p><strong id="result-risk">--</strong><span id="result-pressure"></span></article>
+        <article class="score-card"><p>Assessment Confidence <small>(موثوقية التقييم)</small></p><strong id="result-confidence">--</strong><span id="result-confidence-copy"></span></article>
+      </section>
+
+      <p class="report-summary" id="report-summary"></p>
+      <p class="estimate-note" id="result-estimate-note" hidden></p>
+
+      <section class="report-panel snapshot-panel"><div class="panel-heading"><p>FINANCIAL SNAPSHOT</p><h2>الملخص المالي</h2></div><div class="snapshot-grid" id="result-snapshot"></div></section>
+
+      <section class="action-deck">
+        <article class="report-panel alerts-panel"><div class="panel-heading"><p>KEY RISK ALERTS</p><h2>أهم تنبيهات المخاطر</h2></div><ul id="result-flags"></ul></article>
+        <article class="report-panel priorities-panel"><div class="panel-heading"><p>TOP PRIORITIES</p><h2>أهم 3 أولويات</h2></div><ol id="result-priorities"></ol></article>
+      </section>
+
+      <section class="insight-deck">
+        <article class="report-panel"><div class="panel-heading"><p>STRENGTHS</p><h2>نقاط القوة</h2></div><ul id="result-strengths"></ul></article>
+        <article class="report-panel"><div class="panel-heading"><p>DATA GAPS</p><h2>البيانات الناقصة</h2></div><ul id="result-gaps"></ul></article>
+      </section>
+
+      <section class="report-boundary"><b>حدود التقرير</b><p>هذا التقرير تشخيص أولي مبني على البيانات المدخلة. لا يحسب Cash Runway (مدة الصمود النقدي) أو Liquidity Gap (فجوة السيولة) بدقة، ولا يمثل توقعًا للإفلاس أو تصنيفًا ائتمانيًا.</p></section>
+      <section id="stress-test-cta" class="report-cta" hidden><div><p>الخطوة التالية المقترحة</p><h2>حدد أول أسبوع قد تظهر فيه فجوة السيولة عبر اختبار ضغط نقدي لـ13 أسبوعًا.</h2></div><a class="button button-primary" href="stress-test.html">اختبر متى تبدأ فجوة السيولة <b>←</b></a></section>
+      <section id="collection-cta" class="report-cta" hidden><div><p>الخطوة التالية المقترحة</p><h2>رتّب فواتيرك المتأخرة حسب النقد المتوقع قبل نافذة القرار.</h2></div><a class="button button-primary" href="collection.html">افتح محرك قرار التحصيل <b>←</b></a></section>
+      <section id="dependency-cta" class="report-cta" hidden><div><p>الخطوة التالية المقترحة</p><h2>اختبر أثر تعطل اعتماد تشغيلي على الإيراد والسيولة قبل أن تضيق نافذة القرار.</h2></div><a class="button button-primary" href="operational-dependency.html">اختبر أثر تعطل هذا الاعتماد <b>←</b></a></section>
+      <section id="customer-contract-cta" class="report-cta" hidden><div><p>الخطوة التالية المقترحة</p><h2>اختبر أثر فقدان العميل أو تأخره على الإيراد والسيولة قبل أن تضيق نافذة القرار.</h2></div><a class="button button-primary" href="customer-contract.html">اختبر أثر العميل أو العقد <b>←</b></a></section>
+      <section class="report-cta"><div><p>الخطوة التالية</p><h2>هل تحتاج إلى اختبار ضغط مالي لمدة 13 أسبوعًا مبني على بيانات فعلية؟</h2></div><a class="button button-primary" href="deep-analysis.html">أطلب التحليل الأعمق <b>←</b></a></section>
+    </section>
+  </main>
+  <footer class="report-footer container"><span>CASHS<span>HIELD</span></span><p>تشخيص أولي للضغط المالي ومخاطر الأزمات.</p></footer>
+  <script src="report.js"></script>
+</body>
+</html>

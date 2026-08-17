@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="محرك CashShield لقرار التحصيل وترتيب الفواتير حسب أثرها النقدي." />
+  <title>CashShield | قرار التحصيل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="collection.css" />
+</head>
+<body>
+  <header class="topbar wrap"><a class="brand" href="index.html"><span class="brand-mark"></span><span><strong>CASHS<span>HIELD</span></strong><small>Decision studio</small></span></a><a class="back-link" href="stress-test.html">اختبار الضغط النقدي <span>←</span></a></header>
+  <main class="wrap">
+    <section class="hero"><div><p class="eyebrow">COLLECTION DECISION ENGINE</p><h1>لا تبدأ بمن <em>يتأخر أكثر.</em><br />ابدأ بما يحمي النقد أولًا.</h1><p>رتّب فواتيرك حسب القيمة، تاريخ الاستحقاق، قابلية التحصيل وإلحاح السيولة. النتيجة ليست قائمة اتصالات؛ بل قرار تنفيذي واضح لما يجب تأكيده أو مراجعته الآن.</p></div><aside><span>مصمم للسوق السعودي</span><b>الريال · التاريخ الفعلي · وعد السداد</b><p>لا يقدّم إجراءً قانونيًا أو ائتمانيًا. استخدمه لإدارة التحصيل التجاري وتحديث خطة النقد.</p></aside></section>
+    <section class="method"><div><b>01</b> سجّل أهم الفواتير</div><div><b>02</b> حدّد قابلية التحصيل</div><div><b>03</b> استلم أول 3 قرارات</div></section>
+    <form id="collection-form" novalidate>
+      <section class="panel"><div class="heading"><div><p>إعداد الشركة</p><h2>سياق قرار التحصيل</h2></div><span>حفظ تلقائي عند إنشاء القراءة</span></div>
+        <div class="setup-grid"><label>اسم الشركة <i>اختياري</i><input id="company-name" autocomplete="organization" placeholder="اسم الشركة" /></label><label>البريد الإلكتروني <i>اختياري</i><input id="email" type="email" autocomplete="email" placeholder="name@company.com" /></label><label>اختبار الضغط النقدي <b>مرتبط تلقائيًا</b><output id="stress-context">لم يتم العثور على قراءة ضغط محفوظة</output></label><label>إلحاح السيولة <b>*</b><select id="cash-urgency" required><option value="">اختر مستوى الإلحاح</option><option value="normal">متابعة اعتيادية</option><option value="elevated">ضغط يحتاج متابعة خلال أسبوعين</option><option value="critical">حرج: التزامات قريبة تحتاج قرارًا الآن</option></select></label></div>
+      </section>
+      <section class="panel invoices"><div class="heading"><div><p>سجل التحصيل</p><h2>أهم الفواتير المفتوحة</h2><small>أدخل الفواتير ذات الأثر النقدي الأكبر. تاريخ الاستحقاق مطلوب للترتيب الزمني؛ لا تخمّن قابلية التحصيل.</small></div><button id="load-demo" class="secondary" type="button">تحميل نموذج تجريبي</button></div>
+        <div class="table-scroll"><table><thead><tr><th>رقم الفاتورة</th><th>العميل</th><th>القيمة (ريال)</th><th>الاستحقاق</th><th>تاريخ التحصيل المتوقع</th><th>قابلية التحصيل</th><th>حالة النزاع</th><th>وعد السداد</th><th>علاقة العميل</th><th></th></tr></thead><tbody id="invoice-rows"></tbody></table></div>
+        <div class="row-tools"><button id="add-row" class="secondary" type="button">+ أضف فاتورة</button><p>لا تدخل الفاتورة في النقد المتوقع داخل نافذة القرار إذا كان تاريخ تحصيلها غير معروف أو يقع بعدها أو كانت محل نزاع.</p></div><p id="form-error" class="error" role="alert"></p>
+        <div class="submit"><p>الهدف هو Cash Recovery Required Before Stress Week (الاسترداد النقدي المطلوب قبل أسبوع الضغط)، وليس احتياجًا ثابتًا خلال 14 يومًا.</p><button class="primary" type="submit">إنشاء قرار التحصيل <span>←</span></button></div>
+      </section>
+    </form>
+    <section id="report" class="report" hidden aria-live="polite">
+      <div class="report-title"><div><p>قراءة CashShield التنفيذية</p><h2>من قائمة الفواتير إلى <em>قرار تحصيل واضح.</em></h2></div><div><button id="print-report" class="secondary" type="button">طباعة القراءة</button><a class="secondary" href="decision-register.html">سجّل القرار</a><a class="primary" href="stress-test.html">اختبر أثرها النقدي <span>←</span></a></div></div>
+      <section id="summary" class="summary"></section><p id="assumption-note" class="disclaimer"></p>
+      <section class="report-grid"><article class="panel"><div class="heading"><div><p>أهم 3 قرارات</p><h2>ماذا تفعل الآن؟</h2></div></div><ol id="actions" class="actions"></ol></article><article class="panel"><div class="heading"><div><p>فجوات البيانات</p><h2>ما الذي يمنع قرارًا أدق؟</h2></div></div><ul id="gaps" class="gaps"></ul><p class="disclaimer">هذه أداة لإدارة الأولويات التجارية. راجع العقود، الضريبة، وسياسات الشركة قبل اتخاذ أي إجراء تعاقدي أو قانوني.</p></article></section>
+      <section class="panel ranking"><div class="heading"><div><p>ترتيب التحصيل</p><h2>من يبدأ به الفريق؟</h2><small>العلاقة الاستراتيجية تغيّر نوع التدخل فقط، ولا تخفض أولوية العميل.</small></div></div><div class="table-scroll"><table><thead><tr><th>الأولوية</th><th>الفاتورة</th><th>العميل</th><th>القيمة</th><th>تاريخ التحصيل المتوقع</th><th>النقد داخل النافذة</th><th>القرار التالي</th></tr></thead><tbody id="ranking-rows"></tbody></table></div></section>
+    </section>
+  </main>
+  <footer class="wrap">CashShield · محرك قرار التحصيل يعتمد على البيانات المدخلة ولا يقدّم توقعًا ائتمانيًا أو رأيًا قانونيًا.</footer>
+  <script src="collection-engine.js"></script><script src="collection.js"></script>
+</body></html>

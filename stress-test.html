@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="اختبار ضغط نقدي لـ13 أسبوعًا من CashShield." />
+    <title>CashShield | اختبار الضغط النقدي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="stress-test.css" />
+    <link rel="stylesheet" href="stress-dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar wrap">
+      <a class="brand" href="index.html" aria-label="العودة إلى الصفحة الرئيسية"><span class="brand-mark"></span><span><strong>CASHS<span>HIELD</span></strong><small>Decision studio</small></span></a>
+      <a class="back-link" href="deep-analysis.html">طلب التحليل المتعمق <span>←</span></a>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">13-WEEK CASH STRESS TEST</p>
+          <h1 id="page-title">لا تسأل فقط: <em>هل لدينا نقد؟</em><br />اسأل: متى نحتاج إلى القرار؟</h1>
+          <p>أدخل التدفقات الأسبوعية الفعلية أو المخططة. يحوّل CashShield البيانات إلى سيناريوهات قابلة للمقارنة، وفجوة سيولة، ونافذة قرار واضحة.</p>
+        </div>
+        <aside class="hero-note"><span>منهجية شفافة</span><b>13 أسبوعًا · 3 سيناريوهات</b><p>لا نستخدم توقعًا خفيًا؛ يمكنك مراجعة كل رقم قبل اتخاذ القرار.</p></aside>
+      </section>
+
+      <section class="method-strip" aria-label="مراحل الاختبار">
+        <div><b>01</b><span>أدخل خطتك الأسبوعية</span></div><div><b>02</b><span>قارن الضغط والضغط الشديد</span></div><div><b>03</b><span>اعرف ما يجب فعله ومتى</span></div>
+      </section>
+
+      <section class="pilot-panel" aria-labelledby="pilot-title">
+        <div>
+          <p class="eyebrow">PILOT CASES</p>
+          <h2 id="pilot-title">اختبر محرك السيولة على ثلاث حالات منشورة</h2>
+          <p>هذه الحالات مبنية على إفصاحات عامة لعام 2025، مع تدفقات أسبوعية افتراضية واضحة لأغراض الاختبار فقط. لا تحفظ الحالة التجريبية في بيانات العملاء.</p>
+        </div>
+        <div class="pilot-actions" role="group" aria-label="اختيار حالة تجريبية">
+          <button class="pilot-button" type="button" data-pilot="elm"><b>Elm</b><span>تقنية وخدمات رقمية</span></button>
+          <button class="pilot-button" type="button" data-pilot="jarir"><b>Jarir</b><span>تجارة وتجزئة</span></button>
+          <button class="pilot-button" type="button" data-pilot="leejam"><b>Leejam</b><span>خدمات واشتراكات</span></button>
+        </div>
+        <p id="pilot-status" class="pilot-status" aria-live="polite"></p>
+      </section>
+
+      <form id="stress-form" novalidate>
+        <section class="panel setup-panel">
+          <div class="section-heading"><div><p>إعداد الاختبار</p><h2>الحدود النقدية للشركة</h2></div><span class="autosave">حفظ تلقائي عند إنشاء القراءة</span></div>
+          <div class="setup-grid">
+            <label>اسم الشركة <i>اختياري</i><input id="company-name" type="text" autocomplete="organization" placeholder="اسم الشركة" /></label>
+            <label>البريد الإلكتروني <i>اختياري للنسخة التجريبية</i><input id="email" type="email" autocomplete="email" placeholder="name@company.com" /></label>
+            <label>النقد الافتتاحي <b>ريال</b><input id="opening-cash" type="number" min="0" step="1" required placeholder="مثال: 850000" /></label>
+            <label>الحد الأدنى النقدي المطلوب <b>ريال</b><input id="minimum-buffer" type="number" min="0" step="1" required placeholder="مثال: 250000" /></label>
+          </div>
+          <div class="scenario-legend"><strong>افتراضات السيناريو:</strong><span><b>الأساسي</b> كما أدخلته</span><span><b>الضغط</b> تحصيل −15% ومدفوعات الموردين +8%</span><span><b>الضغط الشديد</b> تحصيل −30% ومدفوعات الموردين +15%</span></div>
+        </section>
+
+        <section class="panel forecast-panel">
+          <div class="section-heading"><div><p>الخطة الأسبوعية</p><h2>التدفقات النقدية لـ13 أسبوعًا</h2><small>أدخل صفرًا للبند الذي لا يوجد في ذلك الأسبوع. جميع القيم بالريال.</small></div><button id="load-demo" class="secondary-button" type="button">تحميل نموذج تجريبي</button></div>
+          <div class="table-scroll"><table><thead><tr><th>الأسبوع</th><th>التحصيل</th><th>الموردون</th><th>الرواتب</th><th>الإيجار</th><th>الدين</th><th>الضرائب</th><th>رأسمالي</th><th>أخرى</th></tr></thead><tbody id="weekly-rows"></tbody></table></div>
+          <p id="form-error" class="form-error" role="alert"></p>
+          <div class="form-actions"><p>تُحسب النتائج من الأرقام التي أدخلتها فقط، ثم تُحفظ تلقائيًا بمعرّف منفصل لكل شركة عند إنشاء القراءة.</p><button class="primary-button" type="submit">إنشاء قراءة القرار <span>←</span></button></div>
+        </section>
+      </form>
+
+      <section id="report" class="report" hidden aria-live="polite">
+        <div class="report-title"><div><p>قراءة CashShield التنفيذية</p><h2>من الرصيد إلى <em>نافذة القرار.</em></h2></div><div class="report-actions"><button id="print-report" class="secondary-button" type="button">طباعة القراءة</button><a class="secondary-button" href="collection.html">رتّب التحصيل <span>←</span></a><a class="primary-button compact" href="deep-analysis.html">اطلب تحليلًا متعمقًا <span>←</span></a></div></div>
+        <div id="executive-banner" class="executive-banner"></div>
+        <section class="metric-grid" id="scenario-cards"></section>
+        <section class="panel chart-panel"><div class="section-heading"><div><p>مقارنة الرصيد النقدي</p><h2>مسار السيولة أسبوعًا بعد أسبوع</h2></div><span id="buffer-label" class="buffer-label"></span></div><p class="trajectory-intro">يعرض الرسم والجدول الرصيد الختامي الفعلي لكل أسبوع. «دون الحد» لا يعني رصيدًا سالبًا؛ بل يعني أن النقد المتبقي أقل من الحد الأدنى الذي حددته.</p><div id="cash-chart" class="cash-chart" role="img" aria-label="رسم مقارنة الأرصدة النقدية"></div><div id="chart-readout" class="chart-readout" aria-live="polite"></div><div class="table-scroll trajectory-table"><table><thead><tr><th>الأسبوع</th><th>الأساسي</th><th>الضغط</th><th>الضغط الشديد</th><th>مؤشر القرار</th></tr></thead><tbody id="liquidity-path-rows"></tbody></table></div></section>
+        <section class="decision-grid"><article class="panel priority-panel"><div class="section-heading"><div><p>أهم 3 قرارات</p><h2>ماذا تفعل الآن؟</h2></div></div><ol id="action-list" class="action-list"></ol></article><article class="panel assumptions-panel"><div class="section-heading"><div><p>حدود القراءة</p><h2>ما الذي افترضه الاختبار؟</h2></div></div><ul><li>السيناريو الأساسي يعكس الأرقام المدخلة دون تعديل.</li><li>الضغط والضغط الشديد افتراضات موضحة أعلاه، وليسا توقعًا احتماليًا أو تصنيفًا ائتمانيًا.</li><li>أي قرار تمويل أو تأجيل مدفوعات يحتاج مراجعة العقود والالتزامات والتواريخ الفعلية.</li></ul><a href="deep-analysis.html">هل تحتاج إلى نمذجة تفصيلية؟ اطلب التحليل المتعمق <span>←</span></a></article></section>
+      </section>
+    </main>
+    <footer class="wrap footer">CashShield · اختبار الضغط النقدي هو أداة قرار أولية مبنية على البيانات المدخلة، وليس توصية تمويلية.</footer>
+    <script src="stress-engine.js"></script>
+    <script src="stress-test.js"></script>
+  </body>
+</html>
