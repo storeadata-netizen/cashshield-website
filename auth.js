@@ -12,8 +12,12 @@
     } catch (_) { localStorage.removeItem(SESSION_KEY); return null; }
   }
   function saveSession(session) { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); }
+  function currentPageName() {
+    const last = location.pathname.split('/').pop() || 'index.html';
+    return last.includes('.') ? last : `${last}.html`;
+  }
   function nextPath() { return `${location.pathname.split('/').pop() || 'index.html'}${location.search || ''}`; }
-  function isLoginPage() { return location.pathname.endsWith('/login.html') || location.pathname.endsWith('/login'); }
+  function isLoginPage() { return currentPageName() === 'login.html'; }
   function consumeReturnToken() {
     const fragment = new URLSearchParams(location.hash.slice(1));
     const token = fragment.get('auth'); const email = fragment.get('email'); const expiresAt = Number(fragment.get('expires'));
@@ -23,7 +27,7 @@
     return true;
   }
   function requireAuthentication() {
-    if (!protectedPages.has(location.pathname.split('/').pop())) return;
+    if (!protectedPages.has(currentPageName())) return;
     if (readSession()) return;
     location.replace(`login.html?next=${encodeURIComponent(nextPath())}`);
   }
