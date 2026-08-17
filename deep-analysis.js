@@ -26,6 +26,7 @@ form.addEventListener('submit', async event => {
     phone: document.querySelector('#phone').value.trim(),
     request_details: requestDetails,
     source: 'cashshield_website_v2'
+    ,authToken: window.CashShieldAuth?.token() || ''
   };
   try {
     await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });

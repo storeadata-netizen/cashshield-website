@@ -43,7 +43,7 @@ function radio(id, options) { return `<div class="options">${options.map(([value
 function multiChoice(id, options) { return `<div class="options multi-options">${options.map(([value, label]) => `<label class="answer-option"><input type="checkbox" data-multi="${id}" value="${value}" /><span>${label}</span></label>`).join('')}</div>`; }
 
 const questionTemplates = {
-  profile: { title: 'كيف نتواصل معك؟', help: 'البريد الإلكتروني مطلوب لحفظ النتيجة، ولا يتم التواصل معك إلا إذا طلبت مراجعة.', body: () => `<div class="profile-fields"><label class="number-input"><span>اسم الشركة <i>اختياري</i></span><input type="text" data-field="company_name" autocomplete="organization" placeholder="اسم الشركة" /></label><label class="number-input"><span>البريد الإلكتروني</span><input type="email" data-field="email" autocomplete="email" required placeholder="name@company.com" /></label></div>` },
+  profile: { title: 'كيف نتواصل معك؟', help: 'البريد الإلكتروني مطلوب لحفظ النتيجة، ولا يتم التواصل معك إلا إذا طلبت مراجعة.', body: () => `<div class="profile-fields"><label class="number-input"><span>اسم الشركة <i>اختياري</i></span><input type="text" data-field="company_name" autocomplete="organization" placeholder="اسم الشركة" /></label><label class="number-input"><span>البريد الإلكتروني</span><input type="email" data-field="email" autocomplete="email" required placeholder="name@company.com" value="${window.CashShieldAuth?.email() || ''}" readonly /></label></div>` },
   cash: { title: '1 — كم يبلغ النقد المتاح لشركتك حاليًا؟', help: 'يشمل الحسابات البنكية والصندوق القابل للاستخدام الآن، ولا يشمل الذمم أو تسهيلات لم تُسحب.', body: () => `${numberInput('cash_available', 'النقد المتاح')} ${unknownChoice('cash_available')}` },
   outflow: { title: '2 — كم متوسط المدفوعات النقدية الشهرية الضرورية لاستمرار النشاط؟', help: 'مثل الرواتب والإيجارات والموردين الضروريين والأقساط والمصروفات التي لا يمكن إيقافها دون التأثير على النشاط الأساسي.', body: () => `${numberInput('monthly_required_outflow', 'المدفوعات الضرورية شهريًا')} ${unknownChoice('monthly_required_outflow')}` },
   collections: { title: '3 — كم متوسط التحصيل النقدي الفعلي شهريًا خلال آخر 3 أشهر؟', help: 'المبالغ التي دخلت فعليًا من العملاء، وليس قيمة المبيعات أو الفواتير الصادرة.', body: () => `${numberInput('monthly_cash_collections', 'التحصيل النقدي الشهري')} ${unknownChoice('monthly_cash_collections')}` },
@@ -243,7 +243,7 @@ function riskClass(status) { return ({ حرج:'risk-حرج', مرتفع:'risk-م
 function renderList(selector, items, empty) { document.querySelector(selector).innerHTML = (items.length ? items : [empty]).map(item => `<li>${escapeHtml(item)}</li>`).join(''); }
 function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'})[char]); }
 function submitToSheets(result) {
-  const payload = { assessmentVersion: ASSESSMENT_VERSION, rulesVersion: RULES_VERSION, submittedAt: new Date().toISOString(), ...answers, result };
+  const payload = { assessmentVersion: ASSESSMENT_VERSION, rulesVersion: RULES_VERSION, submittedAt: new Date().toISOString(), authToken: window.CashShieldAuth?.token() || '', ...answers, email: window.CashShieldAuth?.email() || answers.email, result };
   const body = JSON.stringify(payload);
   if (navigator.sendBeacon && navigator.sendBeacon(APPS_SCRIPT_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
   fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body }).catch(() => undefined);

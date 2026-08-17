@@ -48,7 +48,7 @@
   function saveStressTest(data, results, actions) {
     const companyId = ensureCompanyId(data);
     const payload = {
-      requestType: 'stress_test', source: 'cashshield_13_week_stress_test', rulesVersion: '1.0', submittedAt: new Date().toISOString(),
+      requestType: 'stress_test', source: 'cashshield_13_week_stress_test', rulesVersion: '1.0', submittedAt: new Date().toISOString(), authToken: window.CashShieldAuth?.token() || '',
       stressTestId: makeId('CST'), companyId, companyName: data.companyName, email: data.email,
       openingCash: data.openingCash, minimumBuffer: data.minimumBuffer, weeks: data.weeks,
       result: { base: results.base, stress: results.stress, severe: results.severe, actions }
